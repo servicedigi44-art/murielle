@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murielle, mon amour</title>
+<meta name="claude:search" content="Un site romantique en quatre pages qui dit je t'aime à Murielle. On ouvre un cœur, la chanson démarre, puis on découvre une vidéo, une lettre et une déclaration finale. Décor bordeaux et or.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#22050f;--vin:#5a0f26;--or:#e6c27a;--creme:#fbf0e6;--rose:#f29bab}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:radial-gradient(circle at 50% 20%,var(--vin),var(--nuit) 70%);color:var(--creme);font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;line-height:1.55;text-align:center}
+h1,h2,.script{font-family:'Great Vibes',cursive;font-weight:400;color:var(--or);line-height:1.15}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.page{position:fixed;inset:0;overflow-y:auto;display:flex;padding:28px 22px 90px;opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .9s,transform .9s,visibility .9s;z-index:2}
+.page.active{opacity:1;visibility:visible;transform:none}
+.in{margin:auto;width:100%;max-width:460px}
+h1{font-size:clamp(58px,19vw,92px);text-shadow:0 0 30px rgba(230,194,122,.35)}
+h2{font-size:clamp(42px,12vw,58px);margin-bottom:14px}
+.petit{font-style:italic;opacity:.85}
+.btn{margin-top:28px;font:600 20px 'Cormorant Garamond',serif;color:var(--nuit);background:linear-gradient(120deg,#f6dfa6,var(--or) 50%,#c99a4b);border:0;border-radius:40px;padding:14px 34px;cursor:pointer;box-shadow:0 8px 26px rgba(0,0,0,.4)}
+.coeur{font-size:96px;line-height:1;color:var(--rose);background:none;border:0;cursor:pointer;margin:18px 0;animation:bat 1.3s infinite;text-shadow:0 0 34px rgba(242,155,171,.7)}
+@keyframes bat{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.14)}}
+</style>
+<section class="page active">
+ <div class="in">
+  <p class="petit">Une surprise rien que pour toi</p>
+  <h1>Murielle</h1>
+  <button class="coeur next" aria-label="Ouvrir la surprise">♥</button>
+  <p>Touche mon cœur pour l'ouvrir</p>
+  <p class="petit">(monte le son 🎶)</p>
+ </div>
+</section>
+
+<style>
+.film{padding:0}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.voile{position:absolute;left:0;right:0;bottom:0;padding:110px 78px 18px;background:linear-gradient(transparent,rgba(34,5,15,.92) 65%)}
+.voile h2{margin:0;text-shadow:0 2px 14px #000}
+.voile .btn{margin-top:12px;padding:12px 24px}
+@media (min-aspect-ratio:3/4){.film video{object-fit:contain}}
+</style>
+<section class="page film">
+ <video src="video.mp4" poster="poster.jpg" muted loop playsinline preload="auto"></video>
+ <div class="voile">
+  <h2>Mon bébé</h2>
+  <p class="petit">Toi, ma plus jolie vue.</p>
+  <button class="btn next">Lis ce que je ressens</button>
+ </div>
+</section>
+
+<style>
+.lettre{background:var(--creme);color:#43101f;border-radius:14px;padding:28px 22px;box-shadow:0 16px 40px rgba(0,0,0,.45);outline:1px solid var(--or);outline-offset:-9px}
+.lettre h2{color:#8c1c3a}
+.lettre p{margin-bottom:14px}
+.lettre .script{font-size:34px;color:#8c1c3a;margin:0}
+</style>
+<section class="page">
+ <div class="in">
+  <div class="lettre">
+   <h2>Mon cœur,</h2>
+   <p>Il y a des personnes qu'on rencontre, et il y a toi : celle qui change la couleur des journées.</p>
+   <p>Ton sourire me calme, ta voix me fait du bien, et penser à toi suffit pour me rendre heureux.</p>
+   <p>Je ne te promets pas des jours sans nuages. Je te promets d'être là, avec un amour sincère, sous le soleil comme sous la pluie.</p>
+   <p>Tu es mon bb, mon cœur, mon amour.</p>
+   <p class="script">Je t'aime</p>
+  </div>
+  <button class="btn next">Encore une chose…</button>
+ </div>
+</section>
+
+<style>
+.grand{font-size:clamp(74px,25vw,124px);animation:luit 3s ease-in-out infinite}
+@keyframes luit{50%{text-shadow:0 0 44px var(--rose)}}
+</style>
+<section class="page">
+ <div class="in">
+  <p class="petit">Aujourd'hui, demain et toujours</p>
+  <h1 class="grand">Je t'aime</h1>
+  <h2>Murielle ♥</h2>
+  <p>Mon bonheur porte ton prénom.</p>
+  <p class="script" style="font-size:32px;margin-top:22px">SEA L'AMOUR</p>
+  <button class="btn" id="pluie">Reçois mes bisous 💋</button><br>
+  <button class="btn" id="revoir" style="background:none;color:var(--or);border:1px solid var(--or)">Revivre la surprise</button>
+ </div>
+</section>
+
+<style>
+.petale{position:fixed;top:-40px;pointer-events:none;z-index:3;color:var(--rose);animation:tombe linear forwards}
+@keyframes tombe{to{transform:translate(var(--dx),110vh) rotate(420deg)}}
+#son{position:fixed;right:14px;bottom:14px;z-index:5;width:50px;height:50px;border-radius:50%;border:1px solid var(--or);background:rgba(34,5,15,.8);color:var(--or);font-size:22px;cursor:pointer}
+</style>
+<button id="son" aria-label="Activer ou couper la musique">🔇</button>
+<audio id="musique" src="chanson.mp3" loop preload="auto"></audio>
+
+<script>
+const pages=[...document.querySelectorAll('.page')],m=document.getElementById('musique'),son=document.getElementById('son'),video=document.querySelector('video');
+let i=0,coupe=false;
+const jouer=()=>{if(!coupe)m.play().catch(()=>{})};
+m.onplay=()=>son.textContent='🔊';
+m.onpause=()=>son.textContent='🔇';
+jouer();
+addEventListener('click',e=>{if(e.target!==son)jouer()});
+son.onclick=()=>{if(m.paused){coupe=false;jouer()}else{coupe=true;m.pause()}};
+function aller(n){
+ pages[i].classList.remove('active');i=n;pages[i].classList.add('active');pages[i].scrollTop=0;
+ if(i===1){video.muted=true;video.play().catch(()=>{})}else video.pause();
+}
+document.querySelectorAll('.next').forEach(b=>b.onclick=()=>aller(i+1));
+document.getElementById('revoir').onclick=()=>aller(0);
+function petale(s){
+ const p=document.createElement('span');p.className='petale';p.textContent=s||['♥','❀','♥','✿'][Math.random()*4|0];
+ p.style.left=Math.random()*100+'vw';p.style.fontSize=12+Math.random()*18+'px';p.style.opacity=.35+Math.random()*.5;
+ p.style.setProperty('--dx',(Math.random()*160-80)+'px');p.style.animationDuration=5+Math.random()*6+'s';
+ p.onanimationend=()=>p.remove();document.body.appendChild(p);
+}
+setInterval(()=>{if(!document.hidden)petale()},550);
+document.getElementById('pluie').onclick=()=>{for(let k=0;k<40;k++)setTimeout(()=>petale(k%2?'💋':'♥'),k*60)};
+</script>
+</body>
+</html>
